@@ -4,102 +4,137 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#0a0e1a">
-<title>Project HQ v3 — Live Team Workspace</title>
+<title>Project HQ v7 — Pro Dashboard</title>
+<!-- مكتبات الشارت والـ PDF -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0e1a;--surface:#121829;--surface2:#1a2338;--border:#1e2740;
-  --text:#e5e7eb;--muted:#8892a6;
+  --bg:#080b14;--surface:#101424;--surface2:#181e33;--border:#26304a;
+  --text:#f1f5f9;--muted:#94a3b8;
+  --primary:#6366f1;--primary-glow:rgba(99,102,241,0.4);
   --m:#f59e0b;--d:#6366f1;--o:#10b981;--danger:#ef4444;
-  --pink:#ec4899;--purple:#a855f7;--cyan:#06b6d4;--red:#ef4444;--blue:#3b82f6;
+  --pink:#ec4899;--purple:#a855f7;--cyan:#06b6d4;--blue:#3b82f6;
 }
-body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
-button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.6}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;transition:all .2s}
 input,textarea,select{font-family:inherit;font-size:15px}
 
-/* Auth Screen */
-.auth-overlay{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px;width:100%;max-width:400px;text-align:center}
-.auth-box h1{font-size:24px;margin-bottom:10px}
-.auth-box p{color:var(--muted);font-size:14px;margin-bottom:20px}
-.auth-input{width:100%;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);margin-bottom:12px;text-align:left;direction:ltr}
-.auth-btn{width:100%;padding:14px;background:var(--d);color:white;border-radius:10px;font-weight:700;font-size:16px;margin-bottom:12px}
-.auth-switch{color:var(--muted);font-size:13px;cursor:pointer}
-.auth-switch span{color:var(--d);font-weight:700}
-.error-msg{color:var(--danger);font-size:12px;margin-bottom:10px;display:none}
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.fade-up{animation:fadeUp .4s ease-out forwards}
 
-header{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px}
-.menu-btn{width:38px;height:38px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:18px;display:flex;align-items:center;justify-content:center}
-.project-bar{padding:12px 16px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
-.project-select{flex:1;min-width:140px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-weight:600}
-.primary-btn{padding:10px 14px;background:var(--d);color:white;border-radius:10px;font-weight:700;font-size:13px;white-space:nowrap}
-.icon-btn{width:40px;height:40px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.tabs{display:flex;gap:4px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+/* Auth Screen */
+.auth-overlay{position:fixed;inset:0;background:radial-gradient(circle at top, #101424 0%, #080b14 100%);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{background:rgba(16,20,36,0.8);backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:24px;padding:40px 30px;width:100%;max-width:420px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5)}
+.auth-box h1{font-size:28px;margin-bottom:8px;background:linear-gradient(to right, #a855f7, #6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.auth-box p{color:var(--muted);font-size:14px;margin-bottom:25px}
+.auth-input{width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);margin-bottom:15px;text-align:left;direction:ltr;transition:border-color .3s}
+.auth-input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.auth-btn{width:100%;padding:15px;background:linear-gradient(135deg, var(--primary), var(--purple));color:white;border-radius:12px;font-weight:700;font-size:16px;margin-bottom:15px;box-shadow:0 5px 15px var(--primary-glow)}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px var(--primary-glow)}
+.auth-switch{color:var(--muted);font-size:14px;cursor:pointer}
+.auth-switch span{color:var(--primary);font-weight:700}
+.error-msg{color:var(--danger);font-size:13px;margin-bottom:15px;display:none;background:rgba(239,68,68,0.1);padding:8px;border-radius:8px}
+
+/* App Header */
+header{position:sticky;top:0;z-index:50;background:rgba(8,11,20,0.85);backdrop-filter:blur(15px);border-bottom:1px solid var(--border);padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.menu-btn{width:40px;height:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:20px;display:flex;align-items:center;justify-content:center}
+.menu-btn:hover{background:var(--border)}
+
+/* Nav Bar */
+.project-bar{padding:15px 20px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
+.project-select{flex:1;min-width:140px;padding:12px 15px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;font-weight:700;appearance:none;cursor:pointer}
+.primary-btn{padding:12px 18px;background:linear-gradient(135deg, var(--primary), var(--purple));color:white;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 4px 12px var(--primary-glow)}
+.primary-btn:hover{transform:translateY(-2px)}
+.icon-btn{width:42px;height:42px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:18px;display:flex;align-items:center;justify-content:center}
+.icon-btn:hover{background:var(--border);color:var(--primary)}
+
+.tabs{display:flex;gap:8px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{padding:10px 14px;border-radius:10px;font-weight:600;font-size:13px;color:var(--muted);white-space:nowrap;transition:.15s}
-.tab.active{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-main{padding:16px;max-width:1200px;margin:0 auto;padding-bottom:100px}
-.section-title{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
-.agent-card:active{transform:scale(.98)}
-.agent-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--accent,var(--m))}
-.agent-head{display:flex;align-items:center;gap:10px}
-.agent-icon{font-size:24px;flex-shrink:0}
-.agent-name{font-weight:700;font-size:15px}
+.tab{padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;transition:.2s}
+.tab.active{background:var(--surface2);color:var(--text);border:1px solid var(--border);box-shadow:0 4px 10px rgba(0,0,0,0.2)}
+
+main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
+.section-title{font-size:15px;color:var(--text);font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
+
+/* Dashboard & Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:30px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:var(--primary-glow);border-radius:50%;filter:blur(30px)}
+.stat-value{font-size:32px;font-weight:900;color:var(--text);margin-bottom:5px}
+.stat-label{font-size:13px;color:var(--muted);font-weight:600}
+.chart-container{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:30px;height:300px;position:relative;display:flex;justify-content:center;align-items:center}
+
+/* Agent Cards */
+.agent-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.agent-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 20px rgba(0,0,0,0.2)}
+.agent-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--accent)}
+.agent-head{display:flex;align-items:center;gap:12px}
+.agent-icon{font-size:28px;background:var(--surface2);padding:10px;border-radius:12px}
+.agent-name{font-weight:800;font-size:16px}
 .agent-role{font-size:12px;color:var(--muted);margin-top:2px}
-.agent-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:auto}
-.result-badge{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(16,185,129,.15);color:var(--o)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-@keyframes fade{from{opacity:0}to{opacity:1}}
-.modal-box{background:var(--surface);width:100%;max-width:680px;max-height:92vh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;animation:slideup .2s;border:1px solid var(--border);border-bottom:none}
-@keyframes slideup{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
-.modal-head{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.modal-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
-.close-btn{width:36px;height:36px;border-radius:10px;background:var(--surface2);font-size:20px;flex-shrink:0}
-.modal-body{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:14px}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-.field textarea,.field input,.field select{width:100%;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;resize:vertical;line-height:1.6}
-.field textarea:focus,.field input:focus,.field select:focus{outline:none;border-color:var(--d)}
-.field textarea.prompt{min-height:180px;font-family:monospace;font-size:12px;direction:rtl}
-.field textarea.result{min-height:200px;font-size:13px;line-height:1.7}
-.copy-row{display:flex;gap:8px;flex-wrap:wrap}
-.copy-btn{flex:1;min-width:120px;padding:12px;background:var(--d);color:white;border-radius:10px;font-weight:700;font-size:14px;transition:.15s}
+.result-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(16,185,129,.15);color:var(--o);display:inline-block;margin-top:5px}
+
+/* Modals */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(5px);z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:var(--surface);width:100%;max-width:750px;max-height:92vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:slideUp .3s cubic-bezier(0.16, 1, 0.3, 1);border:1px solid var(--border);border-bottom:none}
+.modal-head{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:24px 24px 0 0}
+.modal-title{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px}
+.close-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.1);font-size:20px;display:flex;align-items:center;justify-content:center}
+.close-btn:hover{background:var(--danger);color:white}
+.modal-body{padding:20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:20px}
+
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field textarea,.field input,.field select{width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:15px;resize:vertical;transition:border-color .2s}
+.field textarea:focus,.field input:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+
+/* Chat UI */
+.chat-container{display:flex;flex-direction:column;gap:15px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:15px;max-height:350px;overflow-y:auto}
+.chat-msg{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;max-width:85%;white-space:pre-wrap;word-wrap:break-word}
+.chat-user{align-self:flex-start;background:var(--primary);color:white;border-bottom-right-radius:4px}
+.chat-ai{align-self:flex-end;background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-input-row{display:flex;gap:10px;margin-top:10px}
+.chat-input-row input{flex:1;border-radius:20px}
+.chat-input-row button{width:50px;height:50px;border-radius:50%;background:var(--primary);color:white;font-size:20px;display:flex;align-items:center;justify-content:center}
+
+/* Buttons */
+.copy-row{display:flex;gap:10px;flex-wrap:wrap}
+.copy-btn{flex:1;min-width:120px;padding:14px;background:var(--primary);color:white;border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 4px 10px var(--primary-glow)}
+.copy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px var(--primary-glow)}
 .copy-btn.copied{background:var(--o)}
-.copy-btn.run{background:var(--o)}
-.copy-btn:disabled{opacity:.5;cursor:not-allowed}
-.save-btn{flex:1;min-width:100px;padding:12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:10px;font-weight:700;font-size:14px}
-.empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.empty .icon{font-size:56px;margin-bottom:16px;opacity:.5}
-.empty h2{color:var(--text);font-size:18px;margin-bottom:8px}
-.empty p{font-size:14px;margin-bottom:20px;line-height:1.7}
-.dropdown{position:fixed;top:56px;left:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:6px;z-index:60;min-width:220px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.dropdown button{width:100%;padding:11px 14px;text-align:right;border-radius:8px;font-size:14px;display:flex;align-items:center;gap:10px}
-.dropdown button:hover{background:var(--surface2)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--o);color:white;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;z-index:200;animation:slideup .2s;box-shadow:0 10px 40px rgba(16,185,129,.3);max-width:90%}
-.toast.error{background:var(--danger)}
-.help-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.8}
-.help-box strong{color:var(--text)}
-.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px}
-.template-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:.15s;text-align:center}
-.template-card:active{transform:scale(.97);border-color:var(--d)}
-.template-card .t-icon{font-size:32px;margin-bottom:6px}
-.template-card .t-name{font-weight:700;font-size:13px;margin-bottom:4px}
-.template-card .t-desc{font-size:11px;color:var(--muted);line-height:1.4}
-.loading{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:6px}
+.copy-btn.run{background:linear-gradient(135deg, #10b981, #059669)}
+.copy-btn.pdf{background:linear-gradient(135deg, #ef4444, #b91c1c)}
+.copy-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.save-btn{flex:1;min-width:100px;padding:14px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:12px;font-weight:700;font-size:14px}
+.save-btn:hover{background:var(--border)}
+
+.dropdown{position:fixed;top:60px;left:20px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:8px;z-index:60;min-width:240px;box-shadow:0 15px 40px rgba(0,0,0,0.6);backdrop-filter:blur(20px);animation:fadeUp .2s}
+.dropdown button{width:100%;padding:12px 16px;text-align:right;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:12px}
+.dropdown button:hover{background:var(--surface);color:var(--primary)}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--o);color:white;padding:14px 24px;border-radius:14px;font-weight:800;font-size:15px;z-index:200;animation:slideUp .3s;box-shadow:0 10px 30px rgba(16,185,129,.4);max-width:90%}
+.toast.error{background:var(--danger);box-shadow:0 10px 30px rgba(239,68,68,.4)}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:15px;margin-bottom:30px}
+.template-card{background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;text-align:center;transition:.2s}
+.template-card:hover{background:var(--surface);border-color:var(--primary);transform:translateY(-3px)}
+.template-card .t-icon{font-size:36px;margin-bottom:10px}
+.template-card .t-name{font-weight:800;font-size:15px}
+.loading{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:8px}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}main{padding:12px}.project-bar{padding:10px 12px}}
 </style>
 </head>
 <body>
 
-<!-- شاشة تسجيل الدخول -->
 <div id="authScreen" class="auth-overlay">
   <div class="auth-box">
     <h1>🏢 Project HQ</h1>
-    <p>منصة العمل السحابية لفريقك</p>
+    <p>وكالة الذكاء الاصطناعي المتكاملة</p>
     <div id="authError" class="error-msg"></div>
     <input type="email" id="authEmail" class="auth-input" placeholder="الإيميل (Email)">
     <input type="password" id="authPassword" class="auth-input" placeholder="الباسورد (Password)">
@@ -108,28 +143,34 @@ main{padding:16px;max-width:1200px;margin:0 auto;padding-bottom:100px}
   </div>
 </div>
 
-<!-- التطبيق الأساسي -->
 <div id="appScreen" style="display:none;">
   <header>
-    <div class="brand"><span style="font-size:22px">🏢</span><span>Project HQ</span><span style="font-size:10px;color:var(--muted);margin-right:6px">Live</span></div>
+    <div class="brand"><span style="font-size:24px">🏢</span><span>Project HQ <span style="font-size:10px; background:var(--primary); padding:2px 6px; border-radius:10px; margin-right:5px;">PRO</span></span></div>
     <button class="menu-btn" id="menuBtn">⋯</button>
   </header>
-
+  
   <div class="project-bar">
     <select class="project-select" id="projectSelect"></select>
     <button class="primary-btn" id="newProjectBtn">+ مشروع</button>
+    <button class="icon-btn" id="globalAiBtn" title="إعدادات الذكاء الاصطناعي" style="color:var(--o)">⚡</button>
     <button class="icon-btn" id="settingsBtn" title="إعدادات المشروع">⚙️</button>
   </div>
-
+  
   <nav class="tabs" id="tabs"></nav>
+  
   <main id="content"></main>
 </div>
 
+<!-- القالب المخفي لتصدير PDF -->
+<div id="pdfTemplate" style="display:none; padding: 40px; background: #fff; color: #000; font-family: 'Segoe UI', Tahoma, sans-serif; direction: rtl;">
+  <h1 id="pdfTitle" style="color: #6366f1; border-bottom: 2px solid #6366f1; padding-bottom: 10px;"></h1>
+  <div id="pdfContent" style="margin-top: 20px; line-height: 1.8;"></div>
+</div>
+
 <script type="module">
-// ============ FIREBASE INIT ============
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBtXVo_35Xp0NIRXTkAo1sif0O-XM0x-18",
@@ -145,26 +186,27 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// ============ STATE ============
 let currentUser = null;
 let currentWorkspace = null;
 let DB = { projects: [], activeId: null };
-let SETTINGS = { provider: 'gemini', apiKey: '', model: '' };
-let activeTab = 'orchestrator';
+let teamSettings = { provider: 'gemini', apiKey: '', model: '' };
+let activeTab = 'dashboard'; // التاب الافتراضي بقى لوحة التحكم
 let isLoginMode = true;
 let unsubscribeProjects = null;
+let unsubscribeTeamSettings = null;
+let myChart = null;
 
 const TEAMS = {
+  dashboard:{name:'لوحة التحكم',icon:'📊',color:'var(--blue)',agents:[]},
   orchestrator:{name:'المدير',icon:'🧭',color:'var(--o)',agents:['orchestrator-pm']},
   marketing:{name:'التسويق',icon:'📣',color:'var(--m)',agents:['m-researcher','m-strategist','m-copywriter','m-creative','m-media','m-analyst']},
   dev:{name:'البرمجة',icon:'💻',color:'var(--d)',agents:['d-pm','d-architect','d-ux','d-frontend','d-backend','d-qa','d-devops']},
   sales:{name:'المبيعات',icon:'💼',color:'var(--pink)',agents:['s-strategist','s-leadgen','s-script','s-crm']},
   design:{name:'التصميم',icon:'🎨',color:'var(--purple)',agents:['ds-brand','ds-ui','ds-motion','ds-system']},
   content:{name:'المحتوى',icon:'📝',color:'var(--cyan)',agents:['c-strategist','c-seo','c-social','c-video']},
-  ops:{name:'العمليات',icon:'⚙️',color:'var(--red)',agents:['o-manager','o-support','o-data']}
+  ops:{name:'العمليات',icon:'⚙️',color:'var(--danger)',agents:['o-manager','o-support','o-data']}
 };
 
-// ملحوظة: نفس الـ AGENTS اللي كانت في الكود القديم بالظبط، تم اختصارها هنا للتوضيح
 const AGENTS = {
   'orchestrator-pm':{icon:'🧭',name:'مدير المشروع',role:'يدير التيمات ويوزع المهام',team:'orchestrator',prompt:`أنت AI Project Manager. المشروع: {{name}} | {{product}} | {{audience}} | {{goal}}. فكك المشروع ووزع المهام.`},
   'm-researcher':{icon:'🔍',name:'باحث السوق',role:'تحليل المنافسين',team:'marketing',prompt:`أنت Market Researcher. المنتج: {{product}} — {{description}}. الجمهور: {{audience}}. سلم تحليل منافسين وSWOT.`},
@@ -197,7 +239,7 @@ const AGENTS = {
   'o-data':{icon:'📈',name:'بيانات',role:'تحليل',team:'ops',prompt:`أنت Data Analyst. اعمل North Star Metric وDashboard design.`}
 };
 
-// ============ AUTH LOGIC ============
+// ============ AUTH ============
 const authBtn = document.getElementById('authBtn');
 const authSwitch = document.getElementById('authSwitch');
 const authError = document.getElementById('authError');
@@ -213,51 +255,44 @@ authBtn.onclick = async () => {
   const email = document.getElementById('authEmail').value;
   const password = document.getElementById('authPassword').value;
   if(!email || !password) return showError('يرجى إدخال الإيميل والباسورد');
-  
   authBtn.disabled = true; authBtn.innerHTML = 'جاري... <span class="loading"></span>';
   try {
-    if (isLoginMode) {
-      await signInWithEmailAndPassword(auth, email, password);
-    } else {
-      await createUserWithEmailAndPassword(auth, email, password);
-    }
-  } catch (e) {
-    showError(e.message.replace('Firebase: ', ''));
-  } finally {
-    authBtn.disabled = false; authBtn.textContent = isLoginMode ? 'تسجيل الدخول' : 'إنشاء حساب';
-  }
+    if (isLoginMode) await signInWithEmailAndPassword(auth, email, password);
+    else await createUserWithEmailAndPassword(auth, email, password);
+  } catch (e) { showError(e.message.replace('Firebase: ', '')); } 
+  finally { authBtn.disabled = false; authBtn.textContent = isLoginMode ? 'تسجيل الدخول' : 'إنشاء حساب'; }
 };
 
-function showError(msg) {
-  authError.textContent = msg;
-  authError.style.display = 'block';
-}
+function showError(msg) { authError.textContent = msg; authError.style.display = 'block'; }
 
-// ============ APP INIT & DATA SYNC ============
+// ============ APP INIT ============
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('appScreen').style.display = 'block';
     
-    // جلب الـ Workspace ID الخاص بالمستخدم
     const userDoc = await getDoc(doc(db, "users", user.uid));
-    if (userDoc.exists()) {
-      currentWorkspace = userDoc.data().workspaceId;
-    } else {
-      // لو مستخدم جديد، بياخد ID خاص بيه كـ Workspace
-      currentWorkspace = user.uid;
-      await setDoc(doc(db, "users", user.uid), { email: user.email, workspaceId: currentWorkspace });
-    }
+    if (userDoc.exists()) currentWorkspace = userDoc.data().workspaceId;
+    else { currentWorkspace = user.uid; await setDoc(doc(db, "users", user.uid), { email: user.email, workspaceId: currentWorkspace }); }
 
+    listenToWorkspaceSettings();
     listenToProjects();
   } else {
     currentUser = null; currentWorkspace = null;
     document.getElementById('authScreen').style.display = 'flex';
     document.getElementById('appScreen').style.display = 'none';
     if(unsubscribeProjects) unsubscribeProjects();
+    if(unsubscribeTeamSettings) unsubscribeTeamSettings();
   }
 });
+
+function listenToWorkspaceSettings() {
+  if(unsubscribeTeamSettings) unsubscribeTeamSettings();
+  unsubscribeTeamSettings = onSnapshot(doc(db, "workspaces", currentWorkspace), (docSnap) => {
+    if (docSnap.exists() && docSnap.data().aiSettings) teamSettings = docSnap.data().aiSettings;
+  });
+}
 
 function listenToProjects() {
   if(unsubscribeProjects) unsubscribeProjects();
@@ -265,40 +300,30 @@ function listenToProjects() {
   
   unsubscribeProjects = onSnapshot(q, (snapshot) => {
     DB.projects = [];
-    snapshot.forEach((doc) => {
-      DB.projects.push({ id: doc.id, ...doc.data() });
-    });
-    
-    // لو مفيش مشروع نشط، يختار أول مشروع
-    if (!DB.activeId || !DB.projects.find(p => p.id === DB.activeId)) {
-      DB.activeId = DB.projects[0]?.id || null;
-    }
+    snapshot.forEach((doc) => { DB.projects.push({ id: doc.id, ...doc.data() }); });
+    if (!DB.activeId || !DB.projects.find(p => p.id === DB.activeId)) DB.activeId = DB.projects[0]?.id || null;
     renderAll();
   });
 }
 
-// ============ HELPERS ============
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m])}
-function getActive(){return DB.projects.find(p=>p.id===DB.activeId)}
-function saveSettings(){localStorage.setItem('projecthq_settings_v3',JSON.stringify(SETTINGS))}
-function loadSettings(){try{const s=localStorage.getItem('projecthq_settings_v3');if(s)SETTINGS=JSON.parse(s)}catch(e){}}
-function fillPrompt(t,p){return t.replace(/\{\{name\}\}/g,p.name||'').replace(/\{\{product\}\}/g,p.product||'').replace(/\{\{description\}\}/g,p.description||'').replace(/\{\{audience\}\}/g,p.audience||'').replace(/\{\{goal\}\}/g,p.goal||'').replace(/\{\{budget\}\}/g,p.budget||'').replace(/\{\{stack\}\}/g,p.stack||'')}
-function toast(msg,type){const t=document.createElement('div');t.className='toast'+(type==='error'?' error':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),type==='error'?4000:2200)}
-
-// ============ AI CALL (نفس الكود القديم) ============
+// ============ AI CALL ============
 async function callAI(systemPrompt,userPrompt){
-  if(!SETTINGS.apiKey)throw new Error('ضبط API key من الإعدادات');
-  const p=SETTINGS.provider;
+  if(!teamSettings.apiKey) throw new Error('لا يوجد API key متاح. اضغط ⚡ لحفظ المفتاح أولاً.');
+  const p=teamSettings.provider;
   try{
     if(p==='openai'){
-      const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+SETTINGS.apiKey},body:JSON.stringify({model:SETTINGS.model||'gpt-4o-mini',messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}]})});
+      const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+teamSettings.apiKey},body:JSON.stringify({model:teamSettings.model||'gpt-4o-mini',messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}]})});
       if(!r.ok)throw new Error('OpenAI Error'); const d=await r.json(); return d.choices[0].message.content;
     }
     if(p==='gemini'){
-      const model=SETTINGS.model||'gemini-2.5-flash'; // الموديل اللي ظبطتوه
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${SETTINGS.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:systemPrompt+'\n\n---\n\n'+userPrompt}]}]})});
+      const model=teamSettings.model||'gemini-2.5-flash';
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${teamSettings.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:systemPrompt+'\n\n---\n\n'+userPrompt}]}]})});
       if(!r.ok){const err=await r.json(); throw new Error(err.error?.message||'Gemini Error')} const d=await r.json(); return d.candidates[0].content.parts[0].text;
+    }
+    if(p==='anthropic'){
+      const model=teamSettings.model||'claude-3-5-sonnet-20241022';
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':teamSettings.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:model,max_tokens:4096,system:systemPrompt,messages:[{role:'user',content:userPrompt}]})});
+      if(!r.ok){const err=await r.json(); throw new Error(err.error?.message||'Claude Error')} const d=await r.json(); return d.content[0].text;
     }
   }catch(e){throw new Error(e.message.includes('Failed')?'مشكلة شبكة أو مفتاح خاطئ':e.message)}
 }
@@ -309,10 +334,8 @@ function renderProjects(){
   s.innerHTML='';
   if(!DB.projects.length){s.innerHTML='<option>لا يوجد مشروع</option>';return}
   DB.projects.forEach(p=>{
-    const o=document.createElement('option');
-    o.value=p.id;o.textContent=p.name;
-    if(p.id===DB.activeId)o.selected=true;
-    s.appendChild(o);
+    const o=document.createElement('option'); o.value=p.id;o.textContent=p.name;
+    if(p.id===DB.activeId)o.selected=true; s.appendChild(o);
   });
 }
 function renderTabs(){
@@ -321,17 +344,18 @@ function renderTabs(){
     `<button class="tab ${k===activeTab?'active':''}" data-tab="${k}" style="${k===activeTab?'color:'+t.color:''}">${t.icon} ${t.name}</button>`
   ).join('');
 }
+
 function renderContent(){
   const el=document.getElementById('content');
   const p=getActive();
   if(!p){
     el.innerHTML=`
-      <div class="empty" style="padding:24px 0">
-        <div class="icon">🏢</div>
-        <h2>مرحباً ${currentUser.email}</h2>
-        <p>هذه مساحة العمل الخاصة بك.<br>لإضافة فريقك، أرسل لهم "كود الفريق" الخاص بك من القائمة (⋯).</p>
+      <div class="empty" style="padding:40px 20px; text-align:center;">
+        <div style="font-size:64px; margin-bottom:20px;">🏢</div>
+        <h2 style="margin-bottom:10px;">مرحباً ${currentUser.email}</h2>
+        <p style="color:var(--muted); margin-bottom:30px;">هذه مساحة العمل الخاصة بك. ابدأ بإنشاء مشروع جديد.</p>
       </div>
-      <div class="section-title">ابدأ بقالب جاهز</div>
+      <div class="section-title">✨ قوالب جاهزة</div>
       <div class="templates">${TEMPLATES.map((t,i)=>`
         <div class="template-card" onclick="createFromTemplate(${i})">
           <div class="t-icon">${t.icon}</div><div class="t-name">${t.name}</div>
@@ -339,25 +363,130 @@ function renderContent(){
       </div>`;
     return;
   }
+
+  if(activeTab === 'dashboard') {
+    renderDashboard(p);
+    return;
+  }
+
   const t=TEAMS[activeTab];
-  let html=`<div class="help-box">${getHelp(activeTab)}</div>`;
-  html+=`<div class="section-title">${t.agents.length} عضو في التيم (آخر تحديث بواسطة: ${p.updatedBy||'غير معروف'})</div>`;
-  html+=`<div class="grid">`;
+  let html=`<div class="section-title" style="margin-bottom:20px;">${t.icon} ${t.name} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(آخر تحديث: ${p.updatedBy||'غير معروف'})</span></div>`;
+  html+=`<div class="grid fade-up">`;
   t.agents.forEach(k=>{
     const a=AGENTS[k]; const r=p.results?.[k]; const has=r?.result?.trim();
     html+=`<div class="agent-card" style="--accent:${t.color}" onclick="openAgent('${k}')">
-      <div class="agent-head"><div class="agent-icon">${a.icon}</div>
-      <div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div></div>
-      <div class="agent-foot"><span>اضغط للفتح</span>${has?'<span class="result-badge">✓ محفوظ</span>':''}</div>
+      <div class="agent-head">
+        <div class="agent-icon">${a.icon}</div>
+        <div>
+          <div class="agent-name">${a.name}</div>
+          <div class="agent-role">${a.role}</div>
+          ${has?'<span class="result-badge">✓ مكتمل</span>':''}
+        </div>
+      </div>
     </div>`;
   });
   html+=`</div>`;
   el.innerHTML=html;
 }
-function getHelp(t){const map={orchestrator:'المدير يفكك المشروع.',marketing:'تيم التسويق.',dev:'تيم البرمجة.',sales:'تيم المبيعات.',design:'تيم التصميم.',content:'تيم المحتوى.',ops:'تيم العمليات.'};return map[t]||''}
+
+function renderDashboard(p) {
+  const el = document.getElementById('content');
+  let totalAgents = 0; let completed = 0;
+  Object.values(TEAMS).forEach(team => { totalAgents += team.agents.length; });
+  
+  Object.keys(p.results || {}).forEach(k => { if(p.results[k].result?.trim()) completed++; });
+  
+  let percent = Math.round((completed / totalAgents) * 100);
+
+  el.innerHTML = `
+    <div class="fade-up">
+      <div class="section-title">📊 إحصائيات: ${p.name}</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">${completed} / ${totalAgents}</div>
+          <div class="stat-label">المهام المنجزة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" style="color:${percent > 50 ? 'var(--o)' : 'var(--m)'}">${percent}%</div>
+          <div class="stat-label">نسبة الإنجاز</div>
+        </div>
+        <div class="stat-card">
+          <button class="copy-btn pdf" style="width:100%; padding:10px; font-size:13px;" onclick="exportToPDF()">📄 تصدير تقرير PDF</button>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="progressChart"></canvas>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    if(myChart) myChart.destroy();
+    const ctx = document.getElementById('progressChart').getContext('2d');
+    myChart = new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['مكتمل', 'متبقي'],
+        datasets: [{
+          data: [completed, totalAgents - completed],
+          backgroundColor: ['#10b981', '#26304a'],
+          borderWidth: 0,
+          hoverOffset: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '75%',
+        plugins: {
+          legend: { position: 'bottom', labels: { color: '#f1f5f9', font: { family: 'system-ui', size: 14 } } }
+        }
+      }
+    });
+  }, 100);
+}
+
+function getActive(){return DB.projects.find(p=>p.id===DB.activeId)}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m])}
+function fillPrompt(t,p){return t.replace(/\{\{name\}\}/g,p.name||'').replace(/\{\{product\}\}/g,p.product||'').replace(/\{\{description\}\}/g,p.description||'').replace(/\{\{audience\}\}/g,p.audience||'').replace(/\{\{goal\}\}/g,p.goal||'').replace(/\{\{budget\}\}/g,p.budget||'').replace(/\{\{stack\}\}/g,p.stack||'')}
+function toast(msg,type){const t=document.createElement('div');t.className='toast'+(type==='error'?' error':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),type==='error'?4000:2500)}
 function renderAll(){renderProjects();renderTabs();renderContent();}
 
-// ============ TEMPLATES ============
+// ============ EXPORT PDF ============
+window.exportToPDF = function() {
+  const p = getActive();
+  if(!p) return;
+  
+  const template = document.getElementById('pdfTemplate');
+  document.getElementById('pdfTitle').innerText = `تقرير مشروع: ${p.name}`;
+  
+  let html = `<p><strong>الهدف:</strong> ${p.goal || 'غير محدد'}</p><hr style="margin:20px 0; border:0; border-top:1px solid #ddd;">`;
+  
+  Object.entries(p.results || {}).forEach(([key, data]) => {
+    if(data.result && data.result.trim()) {
+      const agent = AGENTS[key];
+      html += `<h3 style="color: #333; margin-top: 20px;">${agent.icon} ${agent.name}</h3>`;
+      html += `<p style="white-space: pre-wrap;">${esc(data.result)}</p>`;
+      html += `<hr style="margin:20px 0; border:0; border-top:1px dashed #ddd;">`;
+    }
+  });
+  
+  document.getElementById('pdfContent').innerHTML = html;
+  
+  const opt = {
+    margin:       10,
+    filename:     `Report-${p.name.replace(/\s+/g, '-')}.pdf`,
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2 },
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  };
+  
+  html2pdf().set(opt).from(template).save();
+  toast('جاري تحميل الـ PDF...');
+};
+
+// ============ TEMPLATES & PROJECTS ============
 const TEMPLATES=[
   {icon:'🚀',name:'إطلاق منتج',data:{name:'إطلاق منتج',product:'منتج جديد',goal:'1000 عميل',budget:'5000$',stack:''}},
   {icon:'📱',name:'تطبيق موبايل',data:{name:'تطبيق',product:'تطبيق',goal:'MVP',budget:'3000$',stack:'React Native'}},
@@ -368,20 +497,17 @@ window.createFromTemplate=async function(i){
   const t=TEMPLATES[i];
   const newProj = { ...t.data, workspaceId: currentWorkspace, createdAt: new Date().toISOString(), updatedBy: currentUser.email, results: {} };
   const docRef = await addDoc(collection(db, "projects"), newProj);
-  DB.activeId = docRef.id;
-  toast('تم إنشاء "'+t.name+'" ✓');
+  DB.activeId = docRef.id; activeTab = 'orchestrator'; toast('تم إنشاء "'+t.name+'" ✓');
 };
 
-// ============ PROJECT MODAL ============
 let editingId=null;
 window.openProjectModal=function(id){
   editingId=id||null;
   const p=id?DB.projects.find(x=>x.id===id):{name:'',product:'',description:'',audience:'',goal:'',budget:'',stack:''};
   const isEdit=!!id;
-  const m=document.createElement('div');m.className='modal';
-  m.onclick=e=>{if(e.target===m)m.remove()};
+  const m=document.createElement('div');m.className='modal'; m.onclick=e=>{if(e.target===m)m.remove()};
   m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-head"><div class="modal-title">${isEdit?'⚙️ إعدادات':'✨ مشروع جديد'}</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
+    <div class="modal-head"><div class="modal-title">${isEdit?'⚙️ إعدادات المشروع':'✨ مشروع جديد'}</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
     <div class="modal-body">
       <div class="field"><label>اسم المشروع *</label><input id="pName" value="${esc(p.name)}"></div>
       <div class="field"><label>المنتج</label><input id="pProduct" value="${esc(p.product)}"></div>
@@ -389,146 +515,177 @@ window.openProjectModal=function(id){
       <div class="field"><label>الهدف</label><input id="pGoal" value="${esc(p.goal)}"></div>
       <div class="field"><label>الميزانية</label><input id="pBudget" value="${esc(p.budget)}"></div>
       <div class="field"><label>Stack</label><input id="pStack" value="${esc(p.stack)}"></div>
-      <div class="copy-row">
-        <button class="copy-btn" id="saveP">${isEdit?'حفظ':'إنشاء'}</button>
-        ${isEdit?'<button class="save-btn" style="color:var(--danger)" id="delP">حذف</button>':''}
-      </div>
+      <div class="copy-row"><button class="copy-btn" id="saveP">${isEdit?'حفظ':'إنشاء'}</button>${isEdit?'<button class="save-btn" style="color:var(--danger)" id="delP">حذف</button>':''}</div>
     </div></div>`;
   document.body.appendChild(m);
   
   document.getElementById('saveP').onclick=async()=>{
-    const name=document.getElementById('pName').value.trim();
-    if(!name){alert('الاسم مطلوب');return}
+    const name=document.getElementById('pName').value.trim(); if(!name){alert('الاسم مطلوب');return}
     const data={name,product:document.getElementById('pProduct').value.trim(),audience:document.getElementById('pAudience').value.trim(),goal:document.getElementById('pGoal').value.trim(),budget:document.getElementById('pBudget').value.trim(),stack:document.getElementById('pStack').value.trim(), updatedBy: currentUser.email, updatedAt: new Date().toISOString()};
-    
     document.getElementById('saveP').innerHTML='جاري...';
-    if(isEdit){
-      await updateDoc(doc(db, "projects", id), data);
-    } else {
-      const newProj = { ...data, workspaceId: currentWorkspace, results: {} };
-      const docRef = await addDoc(collection(db, "projects"), newProj);
-      DB.activeId = docRef.id;
-    }
+    if(isEdit) await updateDoc(doc(db, "projects", id), data);
+    else { const newProj = { ...data, workspaceId: currentWorkspace, results: {} }; const docRef = await addDoc(collection(db, "projects"), newProj); DB.activeId = docRef.id; }
     m.remove(); toast(isEdit?'تم الحفظ ✓':'تم الإنشاء ✓');
   };
-  if(isEdit){
-    document.getElementById('delP').onclick=async()=>{
-      if(!confirm('حذف المشروع؟'))return;
-      await deleteDoc(doc(db, "projects", id));
-      m.remove(); toast('تم الحذف');
-    };
-  }
+  if(isEdit){ document.getElementById('delP').onclick=async()=>{ if(!confirm('حذف المشروع؟'))return; await deleteDoc(doc(db, "projects", id)); m.remove(); toast('تم الحذف'); }; }
 };
 
-// ============ AGENT MODAL ============
+// ============ AGENT MODAL (CHAT) ============
 window.openAgent=async function(key){
-  const p=getActive();if(!p)return;
-  const a=AGENTS[key];if(!a)return;
-  const stored=p.results?.[key];
-  const defPrompt=fillPrompt(a.prompt,p);
-  const promptText=stored?.prompt||defPrompt;
-  const resultText=stored?.result||'';
+  const p=getActive();if(!p)return; const a=AGENTS[key];if(!a)return;
+  const stored=p.results?.[key]; const defPrompt=fillPrompt(a.prompt,p);
   
-  const m=document.createElement('div');m.className='modal';
-  m.onclick=e=>{if(e.target===m)close()};
+  // تجهيز سجل الشات (لو مش موجود، نعمل واحد بالبرومبت الأساسي)
+  let history = stored?.history || [{ role: 'user', text: defPrompt, isSystem: true }];
+  
+  const m=document.createElement('div');m.className='modal'; m.onclick=e=>{if(e.target===m)close()};
+  
   m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-head"><div class="modal-title">${a.icon} ${a.name}</div><button class="close-btn" id="closeA">×</button></div>
+    <div class="modal-head">
+      <div class="modal-title">${a.icon} ${a.name}</div>
+      <button class="close-btn" id="closeA">×</button>
+    </div>
     <div class="modal-body">
-      <div class="field"><label>1. البرومبت (تعديل)</label><textarea class="prompt" id="promptF">${esc(promptText)}</textarea></div>
-      <div class="copy-row">
-        <button class="copy-btn" id="copyP">📋 نسخ</button>
-        <button class="copy-btn run" id="runP">⚡ شغّل AI</button>
+      <div class="chat-container" id="chatBox"></div>
+      
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك أو تعديلك هنا..." style="background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:12px;">
+        <button id="sendBtn">➤</button>
       </div>
-      <div class="field"><label>2. النتيجة (تُحفظ سحابياً)</label><textarea class="result" id="resultF">${esc(resultText)}</textarea></div>
-      <div class="copy-row">
+      
+      <div class="copy-row" style="margin-top:10px;">
         <button class="copy-btn" id="saveA" style="background:var(--o)">💾 حفظ للفريق</button>
       </div>
     </div></div>`;
   document.body.appendChild(m);
   
-  async function close(){
-    const pr=document.getElementById('promptF')?.value;
-    const rs=document.getElementById('resultF')?.value;
-    if(pr!==undefined&&rs!==undefined){
-      const updatedResults = { ...(p.results||{}), [key]: {prompt:pr, result:rs} };
-      await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email });
-    }
-    m.remove();
+  const chatBox = document.getElementById('chatBox');
+  
+  function renderChat() {
+    chatBox.innerHTML = history.map(h => 
+      `<div class="chat-msg ${h.role === 'user' ? 'chat-user' : 'chat-ai'}">${esc(h.text)}</div>`
+    ).join('');
+    chatBox.scrollTop = chatBox.scrollHeight;
   }
   
-  document.getElementById('closeA').onclick=close;
-  document.getElementById('copyP').onclick=async()=>{await navigator.clipboard.writeText(document.getElementById('promptF').value);toast('تم النسخ ✓')};
-  
-  document.getElementById('saveA').onclick=async()=>{
-    const btn = document.getElementById('saveA'); btn.innerHTML='جاري الحفظ...';
-    const updatedResults = { ...(p.results||{}), [key]: {prompt:document.getElementById('promptF').value, result:document.getElementById('resultF').value} };
+  async function saveHistory() {
+    const updatedResults = { ...(p.results||{}), [key]: { history, result: history.filter(h=>h.role==='ai').map(h=>h.text).join('\n\n---\n\n') } };
     await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email });
-    btn.innerHTML='💾 حفظ للفريق'; toast('تم الحفظ سحابياً ✓');
+  }
+  
+  async function close() { await saveHistory(); m.remove(); renderContent(); }
+  document.getElementById('closeA').onclick = close;
+  
+  document.getElementById('saveA').onclick = async () => {
+    const btn = document.getElementById('saveA'); btn.innerHTML='جاري...';
+    await saveHistory(); btn.innerHTML='💾 حفظ للفريق'; toast('تم الحفظ سحابياً ✓');
   };
   
-  document.getElementById('runP').onclick=async()=>{
-    const btn=document.getElementById('runP');
-    if(!SETTINGS.apiKey){toast('ضبط API أولاً من ⋯ → إعدادات AI','error');setTimeout(openAISettings,800);return}
-    btn.disabled=true;btn.innerHTML='⏳ جاري...<span class="loading"></span>';
-    try{
-      const result=await callAI('أنت مساعد خبير.', document.getElementById('promptF').value);
-      document.getElementById('resultF').value=result;
-      const updatedResults = { ...(p.results||{}), [key]: {prompt:document.getElementById('promptF').value, result} };
-      await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email });
-      toast('تم ✓'); renderContent();
-    }catch(e){toast(e.message,'error')}
-    finally{btn.disabled=false;btn.innerHTML='⚡ شغّل AI'}
-  };
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if(!text) return;
+    if(!teamSettings.apiKey){ toast('اضغط ⚡ فوق عشان تحط مفتاح الـ AI.', 'error'); return; }
+    
+    input.value = '';
+    history.push({ role: 'user', text });
+    renderChat();
+    
+    // إضافة رسالة تحميل
+    const loadId = 'load-' + Date.now();
+    chatBox.innerHTML += `<div class="chat-msg chat-ai" id="${loadId}"><span class="loading"></span> يفكر...</div>`;
+    chatBox.scrollTop = chatBox.scrollHeight;
+    
+    try {
+      let fullPrompt = text;
+      if(history.length === 2) { // أول رسالة بعد البرومبت الأساسي
+        fullPrompt = `البرومبت الأساسي: ${history[0].text}\n\nالمطلوب: ${text}`;
+      }
+      
+      const result = await callAI('أنت مساعد خبير. اتبع التعليمات بدقة.', fullPrompt);
+      document.getElementById(loadId).remove();
+      
+      history.push({ role: 'ai', text: result });
+      renderChat();
+      await saveHistory();
+      
+    } catch(e) {
+      document.getElementById(loadId).remove();
+      toast(e.message, 'error');
+    }
+  }
+  
+  document.getElementById('sendBtn').onclick = sendMessage;
+  document.getElementById('chatInput').onkeypress = (e) => { if(e.key === 'Enter') sendMessage(); };
+  
+  renderChat();
 };
 
-// ============ SETTINGS & MENU ============
+// ============ SETTINGS ============
 function openAISettings(){
-  const m=document.createElement('div');m.className='modal';
-  m.onclick=e=>{if(e.target===m)m.remove()};
+  const m=document.createElement('div');m.className='modal'; m.onclick=e=>{if(e.target===m)m.remove()};
   m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-head"><div class="modal-title">⚡ إعدادات AI</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
+    <div class="modal-head"><div class="modal-title">⚡ إعدادات الذكاء الاصطناعي</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
     <div class="modal-body">
-      <div class="help-box" style="font-size:12px">المفتاح ده بيتحفظ على جهازك إنت بس، ومش بيشوفه حد تاني في الفريق.</div>
-      <div class="field"><label>المزود</label><select id="aiProv"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select></div>
-      <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(SETTINGS.apiKey)}"></div>
-      <div class="field"><label>Model</label><input id="aiModel" value="${esc(SETTINGS.model)}" placeholder="gemini-2.5-flash"></div>
-      <div class="copy-row"><button class="copy-btn" id="saveAI">💾 حفظ</button><button class="save-btn" id="testAI">🧪 اختبار</button></div>
+      <div class="field"><label>المزود (Provider)</label>
+        <select id="aiProv">
+          <option value="gemini" ${teamSettings.provider==='gemini'?'selected':''}>Google Gemini (مجاني)</option>
+          <option value="openai" ${teamSettings.provider==='openai'?'selected':''}>OpenAI (مدفوع)</option>
+          <option value="anthropic" ${teamSettings.provider==='anthropic'?'selected':''}>Anthropic Claude (مدفوع)</option>
+        </select>
+      </div>
+      <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(teamSettings.apiKey)}" placeholder="الصق المفتاح هنا..."></div>
+      <div class="field"><label>Model (اختياري)</label><input id="aiModel" value="${esc(teamSettings.model)}" placeholder="مثال: gemini-2.5-flash"></div>
+      <div class="copy-row">
+        <button class="copy-btn" id="saveAI" style="background:var(--o)">💾 حفظ المفتاح للفريق</button>
+        <button class="save-btn" id="testAI">🧪 اختبار</button>
+      </div>
     </div></div>`;
   document.body.appendChild(m);
-  document.getElementById('saveAI').onclick=()=>{SETTINGS.provider=document.getElementById('aiProv').value;SETTINGS.apiKey=document.getElementById('aiKey').value.trim();SETTINGS.model=document.getElementById('aiModel').value.trim();saveSettings();toast('تم الحفظ ✓')};
+  
+  document.getElementById('saveAI').onclick=async()=>{
+    const btn = document.getElementById('saveAI'); btn.innerHTML='جاري الحفظ...';
+    const newSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() };
+    await setDoc(doc(db, "workspaces", currentWorkspace), { aiSettings: newSettings }, { merge: true });
+    teamSettings = newSettings; btn.innerHTML = '💾 حفظ المفتاح للفريق'; toast('تم الحفظ! كل الـ Agents جاهزين ✓');
+  };
+  
   document.getElementById('testAI').onclick=async()=>{
     const btn=document.getElementById('testAI');btn.disabled=true;btn.textContent='⏳';
-    SETTINGS.provider=document.getElementById('aiProv').value;SETTINGS.apiKey=document.getElementById('aiKey').value.trim();SETTINGS.model=document.getElementById('aiModel').value.trim();
-    try{const r=await callAI('أنت مساعد','قل "اختبار ناجح"');toast('✓ '+r.slice(0,20));saveSettings()}catch(e){toast(e.message,'error')}finally{btn.disabled=false;btn.textContent='🧪 اختبار'}
+    const oldSettings = teamSettings;
+    teamSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() };
+    try{ const r=await callAI('أنت مساعد','قل "اختبار ناجح"'); toast('✓ '+r.slice(0,20)); }
+    catch(e){ toast(e.message,'error'); teamSettings = oldSettings; }
+    finally{ btn.disabled=false;btn.textContent='🧪 اختبار'; }
   };
 }
 
-document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){activeTab=b.dataset.tab;renderAll()}});
-document.getElementById('projectSelect').addEventListener('change',e=>{DB.activeId=e.target.value;renderAll()});
-document.getElementById('newProjectBtn').onclick=()=>openProjectModal();
-document.getElementById('settingsBtn').onclick=()=>{const p=getActive();if(!p){toast('أنشئ مشروع أولاً');return}openProjectModal(p.id)};
-
+// ============ MENU ============
 document.getElementById('menuBtn').onclick=e=>{
   e.stopPropagation();const ex=document.querySelector('.dropdown');if(ex){ex.remove();return}
-  const d=document.createElement('div');d.className='dropdown';
+  const d=document.createElement('div');d.className='dropdown fade-up';
   d.innerHTML=`
-    <button id="aiBtn">⚡ إعدادات AI</button>
     <button id="teamBtn">👥 كود الفريق: ${currentWorkspace.slice(0,6)}...</button>
+    <button id="joinBtn">🔗 الانضمام لفريق آخر</button>
     <button id="logoutBtn" style="color:var(--danger)">🚪 تسجيل خروج</button>`;
   document.body.appendChild(d);
   setTimeout(()=>{document.addEventListener('click',function cl(ev){if(!d.contains(ev.target)){d.remove();document.removeEventListener('click',cl)}})},10);
   
-  document.getElementById('aiBtn').onclick=()=>{d.remove();openAISettings()};
-  document.getElementById('teamBtn').onclick=()=>{
-    navigator.clipboard.writeText(currentWorkspace);
-    toast('تم نسخ كود الفريق! ابعته لأعضاء فريقك.');
+  document.getElementById('teamBtn').onclick=()=>{navigator.clipboard.writeText(currentWorkspace);toast('تم نسخ كود الفريق!');d.remove()};
+  document.getElementById('joinBtn').onclick=()=>{
+    const code = prompt("الصق كود الفريق هنا للانضمام:");
+    if(code && code.length > 5){ updateDoc(doc(db, "users", currentUser.uid), { workspaceId: code.trim() }).then(() => { location.reload(); }); }
     d.remove();
   };
   document.getElementById('logoutBtn').onclick=()=>{signOut(auth);d.remove()};
 };
 
-// INIT
-loadSettings();
+document.getElementById('globalAiBtn').onclick = openAISettings;
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){activeTab=b.dataset.tab;renderAll()}});
+document.getElementById('projectSelect').addEventListener('change',e=>{DB.activeId=e.target.value; activeTab='dashboard'; renderAll()});
+document.getElementById('newProjectBtn').onclick=()=>openProjectModal();
+document.getElementById('settingsBtn').onclick=()=>{const p=getActive();if(!p){toast('أنشئ مشروع أولاً');return}openProjectModal(p.id)};
+
 </script>
 </body>
 </html>
