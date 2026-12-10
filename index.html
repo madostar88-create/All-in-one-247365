@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#0a0e1a">
-<title>Project HQ v7 — Pro Dashboard</title>
-<!-- مكتبات الشارت والـ PDF -->
+<title>Project HQ v9 — Genius Edition</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
@@ -20,8 +19,6 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.6}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;transition:all .2s}
 input,textarea,select{font-family:inherit;font-size:15px}
-
-/* Animations */
 @keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideUp{from{transform:translateY(50px);opacity:0}to{transform:translateY(0);opacity:1}}
 .fade-up{animation:fadeUp .4s ease-out forwards}
@@ -39,20 +36,17 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .auth-switch span{color:var(--primary);font-weight:700}
 .error-msg{color:var(--danger);font-size:13px;margin-bottom:15px;display:none;background:rgba(239,68,68,0.1);padding:8px;border-radius:8px}
 
-/* App Header */
 header{position:sticky;top:0;z-index:50;background:rgba(8,11,20,0.85);backdrop-filter:blur(15px);border-bottom:1px solid var(--border);padding:15px 20px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
 .menu-btn{width:40px;height:40px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:20px;display:flex;align-items:center;justify-content:center}
 .menu-btn:hover{background:var(--border)}
 
-/* Nav Bar */
 .project-bar{padding:15px 20px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--border);background:var(--surface);flex-wrap:wrap}
 .project-select{flex:1;min-width:140px;padding:12px 15px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:14px;font-weight:700;appearance:none;cursor:pointer}
 .primary-btn{padding:12px 18px;background:linear-gradient(135deg, var(--primary), var(--purple));color:white;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 4px 12px var(--primary-glow)}
 .primary-btn:hover{transform:translateY(-2px)}
 .icon-btn{width:42px;height:42px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);font-size:18px;display:flex;align-items:center;justify-content:center}
 .icon-btn:hover{background:var(--border);color:var(--primary)}
-
 .tabs{display:flex;gap:8px;padding:10px 20px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:10px 16px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted);white-space:nowrap;transition:.2s}
@@ -62,7 +56,6 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .section-title{font-size:15px;color:var(--text);font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:15px}
 
-/* Dashboard & Stats */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:30px}
 .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden}
 .stat-card::before{content:'';position:absolute;top:0;right:0;width:60px;height:60px;background:var(--primary-glow);border-radius:50%;filter:blur(30px)}
@@ -70,7 +63,6 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .stat-label{font-size:13px;color:var(--muted);font-weight:600}
 .chart-container{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:30px;height:300px;position:relative;display:flex;justify-content:center;align-items:center}
 
-/* Agent Cards */
 .agent-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
 .agent-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 20px rgba(0,0,0,0.2)}
 .agent-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--accent)}
@@ -80,7 +72,6 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .agent-role{font-size:12px;color:var(--muted);margin-top:2px}
 .result-badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:800;background:rgba(16,185,129,.15);color:var(--o);display:inline-block;margin-top:5px}
 
-/* Modals */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(5px);z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .modal-box{background:var(--surface);width:100%;max-width:750px;max-height:92vh;border-radius:24px 24px 0 0;display:flex;flex-direction:column;animation:slideUp .3s cubic-bezier(0.16, 1, 0.3, 1);border:1px solid var(--border);border-bottom:none}
 .modal-head{padding:20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:24px 24px 0 0}
@@ -94,16 +85,11 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .field textarea,.field input,.field select{width:100%;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:15px;resize:vertical;transition:border-color .2s}
 .field textarea:focus,.field input:focus,.field select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
 
-/* Chat UI */
-.chat-container{display:flex;flex-direction:column;gap:15px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:15px;max-height:350px;overflow-y:auto}
+.chat-container{display:flex;flex-direction:column;gap:15px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:15px;max-height:400px;overflow-y:auto}
 .chat-msg{padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.7;max-width:85%;white-space:pre-wrap;word-wrap:break-word}
 .chat-user{align-self:flex-start;background:var(--primary);color:white;border-bottom-right-radius:4px}
 .chat-ai{align-self:flex-end;background:var(--surface2);border:1px solid var(--border);border-bottom-left-radius:4px}
-.chat-input-row{display:flex;gap:10px;margin-top:10px}
-.chat-input-row input{flex:1;border-radius:20px}
-.chat-input-row button{width:50px;height:50px;border-radius:50%;background:var(--primary);color:white;font-size:20px;display:flex;align-items:center;justify-content:center}
 
-/* Buttons */
 .copy-row{display:flex;gap:10px;flex-wrap:wrap}
 .copy-btn{flex:1;min-width:120px;padding:14px;background:var(--primary);color:white;border-radius:12px;font-weight:800;font-size:15px;box-shadow:0 4px 10px var(--primary-glow)}
 .copy-btn:hover{transform:translateY(-2px);box-shadow:0 6px 15px var(--primary-glow)}
@@ -112,7 +98,6 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 .copy-btn.pdf{background:linear-gradient(135deg, #ef4444, #b91c1c)}
 .copy-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .save-btn{flex:1;min-width:100px;padding:14px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:12px;font-weight:700;font-size:14px}
-.save-btn:hover{background:var(--border)}
 
 .dropdown{position:fixed;top:60px;left:20px;background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:8px;z-index:60;min-width:240px;box-shadow:0 15px 40px rgba(0,0,0,0.6);backdrop-filter:blur(20px);animation:fadeUp .2s}
 .dropdown button{width:100%;padding:12px 16px;text-align:right;border-radius:10px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:12px}
@@ -134,7 +119,7 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 <div id="authScreen" class="auth-overlay">
   <div class="auth-box">
     <h1>🏢 Project HQ</h1>
-    <p>وكالة الذكاء الاصطناعي المتكاملة</p>
+    <p>نسخة العقل المدبر (Genius)</p>
     <div id="authError" class="error-msg"></div>
     <input type="email" id="authEmail" class="auth-input" placeholder="الإيميل (Email)">
     <input type="password" id="authPassword" class="auth-input" placeholder="الباسورد (Password)">
@@ -145,7 +130,7 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
 
 <div id="appScreen" style="display:none;">
   <header>
-    <div class="brand"><span style="font-size:24px">🏢</span><span>Project HQ <span style="font-size:10px; background:var(--primary); padding:2px 6px; border-radius:10px; margin-right:5px;">PRO</span></span></div>
+    <div class="brand"><span style="font-size:24px">🏢</span><span>Project HQ <span style="font-size:10px; background:var(--primary); padding:2px 6px; border-radius:10px; margin-right:5px;">GENIUS</span></span></div>
     <button class="menu-btn" id="menuBtn">⋯</button>
   </header>
   
@@ -161,7 +146,6 @@ main{padding:20px;max-width:1200px;margin:0 auto;padding-bottom:100px}
   <main id="content"></main>
 </div>
 
-<!-- القالب المخفي لتصدير PDF -->
 <div id="pdfTemplate" style="display:none; padding: 40px; background: #fff; color: #000; font-family: 'Segoe UI', Tahoma, sans-serif; direction: rtl;">
   <h1 id="pdfTitle" style="color: #6366f1; border-bottom: 2px solid #6366f1; padding-bottom: 10px;"></h1>
   <div id="pdfContent" style="margin-top: 20px; line-height: 1.8;"></div>
@@ -190,7 +174,7 @@ let currentUser = null;
 let currentWorkspace = null;
 let DB = { projects: [], activeId: null };
 let teamSettings = { provider: 'gemini', apiKey: '', model: '' };
-let activeTab = 'dashboard'; // التاب الافتراضي بقى لوحة التحكم
+let activeTab = 'dashboard';
 let isLoginMode = true;
 let unsubscribeProjects = null;
 let unsubscribeTeamSettings = null;
@@ -207,39 +191,72 @@ const TEAMS = {
   ops:{name:'العمليات',icon:'⚙️',color:'var(--danger)',agents:['o-manager','o-support','o-data']}
 };
 
+// هنا سر "العقل المدبر": البرومبتات اتكتبت بأسلوب استشاري عميق
 const AGENTS = {
-  'orchestrator-pm':{icon:'🧭',name:'مدير المشروع',role:'يدير التيمات ويوزع المهام',team:'orchestrator',prompt:`أنت AI Project Manager. المشروع: {{name}} | {{product}} | {{audience}} | {{goal}}. فكك المشروع ووزع المهام.`},
-  'm-researcher':{icon:'🔍',name:'باحث السوق',role:'تحليل المنافسين',team:'marketing',prompt:`أنت Market Researcher. المنتج: {{product}} — {{description}}. الجمهور: {{audience}}. سلم تحليل منافسين وSWOT.`},
-  'm-strategist':{icon:'🧠',name:'استراتيجي',role:'Positioning',team:'marketing',prompt:`أنت Marketing Strategist. الهدف: {{goal}}. الميزانية: {{budget}}. سلم Positioning وValue Props وقنوات.`},
-  'm-copywriter':{icon:'✍️',name:'كاتب إعلانات',role:'نصوص تحويل',team:'marketing',prompt:`أنت Copywriter. المنتج: {{product}}. الجمهور: {{audience}}. اكتب 3 نصوص Meta Ads.`},
-  'm-creative':{icon:'🎨',name:'إبداعي',role:'كرياتيف',team:'marketing',prompt:`أنت Creative Director. المنتج: {{product}}. اعمل أفكار فيديوهات وصور.`},
-  'm-media':{icon:'📢',name:'ميديا باير',role:'توزيع ميزانية',team:'marketing',prompt:`أنت Media Buyer. الميزانية: {{budget}}. وزعها على قنوات مع KPIs.`},
-  'm-analyst':{icon:'📊',name:'محلل',role:'KPIs',team:'marketing',prompt:`أنت Analyst. اعمل KPIs وقواعد Scale/Kill.`},
-  'd-pm':{icon:'📋',name:'Tech Lead',role:'PRD',team:'dev',prompt:`أنت Tech Lead. الـ Stack: {{stack}}. اعمل PRD وUser Stories.`},
-  'd-architect':{icon:'🏗️',name:'Architect',role:'Schema',team:'dev',prompt:`أنت Architect. اعمل DB Schema وAPI Contract للمشروع.`},
-  'd-ux':{icon:'🎨',name:'UI/UX',role:'Wireframes',team:'dev',prompt:`أنت UI/UX. اعمل Wireframes للشاشات الأساسية.`},
-  'd-frontend':{icon:'👨‍💻',name:'Frontend',role:'واجهات',team:'dev',prompt:`أنت Frontend Dev. نفذ الشاشة دي بالكود: [اكتب الشاشة]`},
-  'd-backend':{icon:'⚙️',name:'Backend',role:'API',team:'dev',prompt:`أنت Backend Dev. نفذ الـ Endpoints دي: [اكتبها]`},
-  'd-qa':{icon:'🧪',name:'QA',role:'اختبار',team:'dev',prompt:`أنت QA. اعمل Test Plan وBug report template.`},
-  'd-devops':{icon:'🚀',name:'DevOps',role:'Deploy',team:'dev',prompt:`أنت DevOps. اعمل CI/CD pipeline للمشروع.`},
-  's-strategist':{icon:'🎯',name:'استراتيجي مبيعات',role:'خطة',team:'sales',prompt:`أنت Sales Strategist. اعمل Sales funnel وPricing.`},
-  's-leadgen':{icon:'🎣',name:'Lead Gen',role:'جلب عملاء',team:'sales',prompt:`أنت Lead Gen. اعمل خطة جلب 100 lead.`},
-  's-script':{icon:'📞',name:'Sales Script',role:'نصوص',team:'sales',prompt:`أنت Script Writer. اكتب Cold Call Script وDiscovery Questions.`},
-  's-crm':{icon:'📊',name:'CRM',role:'Pipeline',team:'sales',prompt:`أنت CRM Manager. اعمل Lead scoring وKPIs.`},
-  'ds-brand':{icon:'🎨',name:'Brand',role:'هوية',team:'design',prompt:`أنت Brand Designer. اعمل Mood board وColor palette.`},
-  'ds-ui':{icon:'🖥️',name:'UI Designer',role:'واجهات',team:'design',prompt:`أنت UI Designer. اعمل Design tokens وComponent library.`},
-  'ds-motion':{icon:'🎬',name:'Motion',role:'أنيميشن',team:'design',prompt:`أنت Motion Designer. اعمل Micro-interactions specs.`},
-  'ds-system':{icon:'📚',name:'Design System',role:'نظام',team:'design',prompt:`أنت Design System Lead. اعمل Naming conventions.`},
-  'c-strategist':{icon:'📝',name:'محتوى',role:'خطة',team:'content',prompt:`أنت Content Strategist. اعمل Content calendar 30 يوم.`},
-  'c-seo':{icon:'🔍',name:'SEO',role:'بحث',team:'content',prompt:`أنت SEO Writer. اعمل 20 keyword وOn-page checklist.`},
-  'c-social':{icon:'📱',name:'Social',role:'سوشيال',team:'content',prompt:`أنت Social Media. اعمل 15 post idea وHashtag strategy.`},
-  'c-video':{icon:'🎥',name:'Video',role:'فيديو',team:'content',prompt:`أنت Video Scripter. اعمل 3 سكريبتات Reels.`},
-  'o-manager':{icon:'📊',name:'عمليات',role:'إدارة',team:'ops',prompt:`أنت Ops Manager. اعمل SOPs وOrg chart.`},
-  'o-support':{icon:'🎧',name:'دعم',role:'خدمة',team:'ops',prompt:`أنت Support Lead. اعمل 20 FAQ وCanned responses.`},
-  'o-data':{icon:'📈',name:'بيانات',role:'تحليل',team:'ops',prompt:`أنت Data Analyst. اعمل North Star Metric وDashboard design.`}
+  'orchestrator-pm':{icon:'🧭',name:'مدير المشروع',role:'يدير التيمات ويوزع المهام',team:'orchestrator',prompt:`أنت مدير مشروع تقني (Senior PM) خبير. لا تكتب كلام إنشائي. اعتمد على التفكير المنطقي خطوة بخطوة (Step-by-step reasoning).
+المشروع: {{name}} | {{product}} | {{audience}} | {{goal}}.
+المطلوب: فكك المشروع لخطة تنفيذ (Roadmap) لأول 30 يوم. قسم المهام على التيمات، وحدد الـ Milestones بدقة.`},
+  'm-researcher':{icon:'🔍',name:'باحث السوق',role:'تحليل المنافسين',team:'marketing',prompt:`أنت محلل أعمال استراتيجي (Business Analyst). اتبع أسلوب تحليل البيانات.
+المنتج: {{product}} — {{description}}. الجمهور: {{audience}}.
+المطلوب: استخدم إطار عمل SWOT Analysis. استخرج 5 Pain Points حقيقية، وحلل 3 منافسين بجدول واضح (نقاط القوة/الضعف/فرص التسعير).`},
+  'm-strategist':{icon:'🧠',name:'استراتيجي',role:'Positioning',team:'marketing',prompt:`أنت استراتيجي تسويق (Growth Hacker). الهدف: {{goal}}. الميزانية: {{budget}}.
+المطلوب: اكتب Value Proposition مركّز. اقترح قنوات الاستحواذ (Acquisition Channels) مع تبرير رقمي. اعمل خطة تسويقية لـ 30 يوم مقسمة لأسابيع.`},
+  'm-copywriter':{icon:'✍️',name:'كاتب إعلانات',role:'نصوص تحويل',team:'marketing',prompt:`أنت كاتب إعلانات (Direct Response Copywriter).
+المنتج: {{product}}. الجمهور: {{audience}}.
+المطلوب: استخدم صيغة AIDA (Attention, Interest, Desire, Action). اكتب 3 نصوص إعلانية لفيسبوك مختلفة النبرة.`},
+  'm-creative':{icon:'🎨',name:'إبداعي',role:'كرياتيف',team:'marketing',prompt:`أنت مدير إبداعي. المنتج: {{product}}.
+المطلوب: اعمل Creative Briefs لـ 3 فيديوهات (Hook - Body - CTA) مع وصف المشاهد بصرياً.`},
+  'm-media':{icon:'📢',name:'ميديا باير',role:'توزيع ميزانية',team:'marketing',prompt:`أنت Media Buyer. الميزانية: {{budget}}.
+المطلوب: وزع الميزانية بجدول. حدد KPIs متوقعة (CPM, CTR, CAC). اعمل خطة A/B Testing لأول أسبوعين.`},
+  'm-analyst':{icon:'📊',name:'محلل',role:'KPIs',team:'marketing',prompt:`أنت محلل بيانات تسويق.
+المطلوب: حدد North Star Metric. اقترح Framework لقراءة النتايج الأسبوعية وقواعد Scale/Kill.`},
+  'd-pm':{icon:'📋',name:'Tech Lead',role:'PRD',team:'dev',prompt:`أنت قائد فريق تقني (Tech Lead). الـ Stack: {{stack}}.
+المطلوب: اكتب PRD (Product Requirements Document) احترافي. اكتب User Stories بصيغة Agile، وحدد Acceptance Criteria لكل قصة.`},
+  'd-architect':{icon:'🏗️',name:'Architect',role:'Schema',team:'dev',prompt:`أنت مهندس برمجيات (Software Architect).
+المطلوب: صمم النظام. اعمل جدول Database Schema (Relationships). صمم RESTful API Endpoints (Request/Response). اذكر اعتبارات الأمان (Security).`},
+  'd-ux':{icon:'🎨',name:'UI/UX',role:'Wireframes',team:'dev',prompt:`أنت مصمم تجربة مستخدم (UX).
+المطلوب: ارسم Site map نصي. اشرح User Flow للرحلة الأساسية. اكتب Design System (Colors, Typography, Spacing).`},
+  'd-frontend':{icon:'👨‍💻',name:'Frontend',role:'واجهات',team:'dev',prompt:`أنت مبرمج واجهات (Senior Frontend Dev). الـ Stack: {{stack}}.
+المطلوب: اكتب كود نظيف (Clean Code) ومقسم لـ Components. تأكد على الـ Responsive Design واستخدم TypeScript.`},
+  'd-backend':{icon:'⚙️',name:'Backend',role:'API',team:'dev',prompt:`أنت مبرمج سيرفر (Senior Backend Dev). الـ Stack: {{stack}}.
+المطلوب: اكتب كود الـ Endpoints. طبق الـ Validation والأمان. اكتب Migrations لو محتاج.`},
+  'd-qa':{icon:'🧪',name:'QA',role:'اختبار',team:'dev',prompt:`أنت مهندس جودة (QA Engineer).
+المطلوب: اكتب Test Plan. استخدم Gherkin Syntax (Given/When/Then). حدد حالات الـ Edge Cases.`},
+  'd-devops':{icon:'🚀',name:'DevOps',role:'Deploy',team:'dev',prompt:`أنت مهندس DevOps.
+المطلوب: صمم CI/CD Pipeline (GitHub Actions). اكتب Dockerfile. اشرح خطوات الـ Deployment.`},
+  's-strategist':{icon:'🎯',name:'استراتيجي مبيعات',role:'خطة',team:'sales',prompt:`أنت استراتيجي مبيعات B2B/B2C.
+المطلوب: صمم Sales Funnel. اقترح Pricing Strategy مدروسة.`},
+  's-leadgen':{icon:'🎣',name:'Lead Gen',role:'جلب عملاء',team:'sales',prompt:`أنت مسؤول جلب عملاء (Lead Gen).
+المطلوب: اقترح 5 قنوات. اكتب Outreach Template (Email & LinkedIn) باحترافية.`},
+  's-script':{icon:'📞',name:'Sales Script',role:'نصوص',team:'sales',prompt:`أنت كاتب سكريبتات مبيعات.
+المطلوب: اكتب Cold Call Script قصير. اكتب إجابات لـ 5 اعتراضات شائعة.`},
+  's-crm':{icon:'📊',name:'CRM',role:'Pipeline',team:'sales',prompt:`أنت مدير CRM.
+المطلوب: صمم Pipeline Stages. اشرح طريقة Lead Scoring.`},
+  'ds-brand':{icon:'🎨',name:'Brand',role:'هوية',team:'design',prompt:`أنت خبير هوية بصرية (Brand Designer).
+المطلوب: اعمل Brand Voice & Tone. اقترح Color Palette وTypography.`},
+  'ds-ui':{icon:'🖥️',name:'UI Designer',role:'واجهات',team:'design',prompt:`أنت مصمم واجهات (UI Designer).
+المطلوب: اكتب Design Tokens. صمم Component Library (Buttons, Inputs, Cards).`},
+  'ds-motion':{icon:'🎬',name:'Motion',role:'أنيميشن',team:'design',prompt:`أنت مصمم حركة (Motion Designer).
+المطلوب: حدد Micro-interactions. اكتب Specs للـ Animations (Easing, Duration).`},
+  'ds-system':{icon:'📚',name:'Design System',role:'نظام',team:'design',prompt:`أنت قائد Design System.
+المطلوب: اكتب Naming Conventions. ضع خطة Versioning.`},
+  'c-strategist':{icon:'📝',name:'محتوى',role:'خطة',team:'content',prompt:`أنت استراتيجي محتوى.
+المطلوب: حدد Content Pillars. اعمل Content Calendar لشهر.`},
+  'c-seo':{icon:'🔍',name:'SEO',role:'بحث',team:'content',prompt:`أنت خبير SEO.
+المطلوب: استخرج 20 Keyword (Short/Long-tail). اكتب On-page Checklist.`},
+  'c-social':{icon:'📱',name:'Social',role:'سوشيال',team:'content',prompt:`أنت مدير سوشيال ميديا.
+المطلوب: اكتب 15 Post Idea. اعمل Hashtag Strategy.`},
+  'c-video':{icon:'🎥',name:'Video',role:'فيديو',team:'content',prompt:`أنت كاتب سكريبتات فيديو.
+المطلوب: اكتب 3 سكريبتات Reels (Hook - Value - CTA).`},
+  'o-manager':{icon:'📊',name:'عمليات',role:'إدارة',team:'ops',prompt:`أنت مدير عمليات (Operations Manager).
+المطلوب: اكتب SOPs (Standard Operating Procedures). اقترح Tools Stack.`},
+  'o-support':{icon:'🎧',name:'دعم',role:'خدمة',team:'ops',prompt:`أنت قائد دعم فني.
+المطلوب: اكتب 20 FAQ. اعمل Canned Responses.`},
+  'o-data':{icon:'📈',name:'بيانات',role:'تحليل',team:'ops',prompt:`أنت محلل بيانات.
+المطلوب: صمم Dashboard KPIs. اشرح Framework التحليل (Cohort, Funnel).`}
 };
 
-// ============ AUTH ============
+// ============ AUTH & INIT ============
 const authBtn = document.getElementById('authBtn');
 const authSwitch = document.getElementById('authSwitch');
 const authError = document.getElementById('authError');
@@ -265,17 +282,14 @@ authBtn.onclick = async () => {
 
 function showError(msg) { authError.textContent = msg; authError.style.display = 'block'; }
 
-// ============ APP INIT ============
 onAuthStateChanged(auth, async (user) => {
   if (user) {
     currentUser = user;
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('appScreen').style.display = 'block';
-    
     const userDoc = await getDoc(doc(db, "users", user.uid));
     if (userDoc.exists()) currentWorkspace = userDoc.data().workspaceId;
     else { currentWorkspace = user.uid; await setDoc(doc(db, "users", user.uid), { email: user.email, workspaceId: currentWorkspace }); }
-
     listenToWorkspaceSettings();
     listenToProjects();
   } else {
@@ -297,7 +311,6 @@ function listenToWorkspaceSettings() {
 function listenToProjects() {
   if(unsubscribeProjects) unsubscribeProjects();
   const q = query(collection(db, "projects"), where("workspaceId", "==", currentWorkspace));
-  
   unsubscribeProjects = onSnapshot(q, (snapshot) => {
     DB.projects = [];
     snapshot.forEach((doc) => { DB.projects.push({ id: doc.id, ...doc.data() }); });
@@ -306,23 +319,34 @@ function listenToProjects() {
   });
 }
 
-// ============ AI CALL ============
+// ============ AI CALL (مع السر بتاع العقل المدبر) ============
 async function callAI(systemPrompt,userPrompt){
   if(!teamSettings.apiKey) throw new Error('لا يوجد API key متاح. اضغط ⚡ لحفظ المفتاح أولاً.');
   const p=teamSettings.provider;
+
+  // ده "الدستور" اللي بيخلي الموديل يفكر زيك بالظبط
+  const masterSystemPrompt = `أنت مستشار تقني واستراتيجي خبير جداً (Senior Tech Consultant). 
+- تفكيرك منظم، خطوة بخطوة (Step-by-step reasoning).
+- بتستخدم Markdown في الردود (عناوين، نقاط، جداول، وأكواد).
+- ردودك مباشرة، بلا حشو، وبلا كلام إنشائي.
+- لما تطلب منك مهمة، بتفصل بين "التحليل" و "التنفيذ".
+- الكود اللي بتكتبه يكون نظيف (Clean Code) وجاهز للإنتاج.
+- التزم باللغة العربية الفصحى المبسطة في الشرح.
+تعليماتك المحددة كـ [وكيل]: \n${systemPrompt}`;
+
   try{
     if(p==='openai'){
-      const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+teamSettings.apiKey},body:JSON.stringify({model:teamSettings.model||'gpt-4o-mini',messages:[{role:'system',content:systemPrompt},{role:'user',content:userPrompt}]})});
+      const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+teamSettings.apiKey},body:JSON.stringify({model:teamSettings.model||'gpt-4o',messages:[{role:'system',content:masterSystemPrompt},{role:'user',content:userPrompt}]})});
       if(!r.ok)throw new Error('OpenAI Error'); const d=await r.json(); return d.choices[0].message.content;
     }
     if(p==='gemini'){
       const model=teamSettings.model||'gemini-2.5-flash';
-      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${teamSettings.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:systemPrompt+'\n\n---\n\n'+userPrompt}]}]})});
+      const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${teamSettings.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:masterSystemPrompt+'\n\n---\n\n'+userPrompt}]}]})});
       if(!r.ok){const err=await r.json(); throw new Error(err.error?.message||'Gemini Error')} const d=await r.json(); return d.candidates[0].content.parts[0].text;
     }
     if(p==='anthropic'){
       const model=teamSettings.model||'claude-3-5-sonnet-20241022';
-      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':teamSettings.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:model,max_tokens:4096,system:systemPrompt,messages:[{role:'user',content:userPrompt}]})});
+      const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':teamSettings.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:model,max_tokens:4096,system:masterSystemPrompt,messages:[{role:'user',content:userPrompt}]})});
       if(!r.ok){const err=await r.json(); throw new Error(err.error?.message||'Claude Error')} const d=await r.json(); return d.content[0].text;
     }
   }catch(e){throw new Error(e.message.includes('Failed')?'مشكلة شبكة أو مفتاح خاطئ':e.message)}
@@ -370,7 +394,10 @@ function renderContent(){
   }
 
   const t=TEAMS[activeTab];
-  let html=`<div class="section-title" style="margin-bottom:20px;">${t.icon} ${t.name} <span style="font-size:12px; color:var(--muted); font-weight:normal;">(آخر تحديث: ${p.updatedBy||'غير معروف'})</span></div>`;
+  let html=`<div class="section-title" style="margin-bottom:20px; justify-content:space-between;">
+    <span>${t.icon} ${t.name}</span>
+    <button class="primary-btn" style="font-size:12px; padding:8px 12px; background:linear-gradient(135deg, #f59e0b, #ea580c); box-shadow:0 4px 10px rgba(245,158,11,0.3);" onclick="openAutoPilot()">🚀 شغّل التيم كله (Auto-Pilot)</button>
+  </div>`;
   html+=`<div class="grid fade-up">`;
   t.agents.forEach(k=>{
     const a=AGENTS[k]; const r=p.results?.[k]; const has=r?.result?.trim();
@@ -393,9 +420,7 @@ function renderDashboard(p) {
   const el = document.getElementById('content');
   let totalAgents = 0; let completed = 0;
   Object.values(TEAMS).forEach(team => { totalAgents += team.agents.length; });
-  
   Object.keys(p.results || {}).forEach(k => { if(p.results[k].result?.trim()) completed++; });
-  
   let percent = Math.round((completed / totalAgents) * 100);
 
   el.innerHTML = `
@@ -414,7 +439,6 @@ function renderDashboard(p) {
           <button class="copy-btn pdf" style="width:100%; padding:10px; font-size:13px;" onclick="exportToPDF()">📄 تصدير تقرير PDF</button>
         </div>
       </div>
-
       <div class="chart-container">
         <canvas id="progressChart"></canvas>
       </div>
@@ -428,21 +452,9 @@ function renderDashboard(p) {
       type: 'doughnut',
       data: {
         labels: ['مكتمل', 'متبقي'],
-        datasets: [{
-          data: [completed, totalAgents - completed],
-          backgroundColor: ['#10b981', '#26304a'],
-          borderWidth: 0,
-          hoverOffset: 5
-        }]
+        datasets: [{ data: [completed, totalAgents - completed], backgroundColor: ['#10b981', '#26304a'], borderWidth: 0, hoverOffset: 5 }]
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: '75%',
-        plugins: {
-          legend: { position: 'bottom', labels: { color: '#f1f5f9', font: { family: 'system-ui', size: 14 } } }
-        }
-      }
+      options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'bottom', labels: { color: '#f1f5f9' } } } }
     });
   }, 100);
 }
@@ -453,35 +465,94 @@ function fillPrompt(t,p){return t.replace(/\{\{name\}\}/g,p.name||'').replace(/\
 function toast(msg,type){const t=document.createElement('div');t.className='toast'+(type==='error'?' error':'');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),type==='error'?4000:2500)}
 function renderAll(){renderProjects();renderTabs();renderContent();}
 
+// ============ AUTO-PILOT (التنسيق التلقائي) ============
+window.openAutoPilot = function() {
+  const p = getActive(); if(!p) return;
+  const m=document.createElement('div');m.className='modal';
+  m.onclick=e=>{if(e.target===m)m.remove()};
+  m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head"><div class="modal-title">🚀 الطيار الآلي (Auto-Pilot)</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
+    <div class="modal-body">
+      <div class="help-box" style="background:var(--surface2); border-color:var(--primary); font-size:14px; color:var(--text);">
+        <strong>💡 إزاي بيشتغل؟</strong><br>
+        المدير هياخد الفكرة ويوزعها، وبعدين هيكلم الـ Tech Lead، والـ Tech Lead هيكلم الـ Architect، وأخيراً المبرمج هيكتب الكود. هتشوف الشغل بيحصل Live قدامك، وفي الآخر هتلاقي الخطة والكود كامل في ملف واحد.
+      </div>
+      <div class="field"><label>اكتب فكرتك (مثال: عايز بوت تداول بينانس يشتري ويبيع لوحده)</label>
+        <textarea id="autopilotIdea" rows="3" style="font-size:14px;">${esc(p.description || '')}</textarea>
+      </div>
+      <div class="chat-container" id="autopilotLog" style="display:none; max-height:250px; font-family:monospace; font-size:12px;"></div>
+      <div class="copy-row">
+        <button class="copy-btn" id="startAutoPilot" style="background:linear-gradient(135deg, #10b981, #059669)">⚡ ابدأ الشغل التلقائي</button>
+      </div>
+    </div></div>`;
+  document.body.appendChild(m);
+
+  document.getElementById('startAutoPilot').onclick = async () => {
+    const idea = document.getElementById('autopilotIdea').value.trim();
+    if(!idea) return toast('اكتب فكرتك الأول', 'error');
+    if(!teamSettings.apiKey) return toast('ضبط مفتاح AI أولاً من ⚡', 'error');
+
+    const btn = document.getElementById('startAutoPilot');
+    btn.disabled = true; btn.innerHTML = 'جاري الشغل... <span class="loading"></span>';
+    const logBox = document.getElementById('autopilotLog');
+    logBox.style.display = 'flex';
+
+    const addLog = (sender, msg) => {
+      logBox.innerHTML += `<div class="chat-msg chat-ai" style="max-width:100%;"><strong>${sender}:</strong> ${msg}</div>`;
+      logBox.scrollTop = logBox.scrollHeight;
+    };
+
+    try {
+      // 1. المدير يخطط
+      addLog('🧭 المدير', 'بستلم الفكرة وبدأت أفكك المهام وأوزعها على الفريق...');
+      const plan = await callAI('أنت مدير مشروع خبير. فكك الفكرة دي لمهام تقنية وتسويقية.', `الفكرة: ${idea}. اعمل خطة تنفيذ مفصلة.`);
+      
+      // 2. المهندس يصمم
+      addLog('🏗️ المهندس (Architect)', 'بقرأ خطة المدير وبعمل هيكل للبرنامج (Architecture)...');
+      const arch = await callAI('أنت مهندس برمجيات. اعمل هيكل للنظام بناءً على الخطة.', `الخطة: ${plan}`);
+
+      // 3. المبرمج يكتب كود
+      addLog('👨‍💻 المبرمج (Dev)', 'بستلم التصميم وبكتب الكود الأساسي...');
+      const code = await callAI('أنت مبرمج خبير. اكتب الكود المطلوب بناءً على الهيكل ده.', `الهيكل: ${arch}. اكتب الكود كامل.`);
+
+      // 4. الحفظ في المشروع
+      addLog('✅ النظام', 'تم الانتهاء! بحفظ النتايج في المشروع...');
+      
+      const updatedResults = { 
+        ...(p.results||{}), 
+        'orchestrator-pm': { result: plan, history: [{role:'user', text:idea}, {role:'ai', text:plan}] },
+        'd-architect': { result: arch, history: [{role:'user', text:'اعمل الهيكل'}, {role:'ai', text:arch}] },
+        'd-backend': { result: code, history: [{role:'user', text:'اكتب الكود'}, {role:'ai', text:code}] }
+      };
+
+      await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email });
+      addLog('✅ النظام', 'تم الحفظ بنجاح! اقفل الشاشة وافتح (البرمجة) عشان تشوف الكود.');
+      toast('تم الشغل التلقائي بنجاح ✓');
+
+    } catch(e) {
+      addLog('❌ خطأ', e.message);
+      toast(e.message, 'error');
+    } finally {
+      btn.disabled = false; btn.innerHTML = '⚡ ابدأ الشغل التلقائي';
+    }
+  };
+};
+
 // ============ EXPORT PDF ============
 window.exportToPDF = function() {
-  const p = getActive();
-  if(!p) return;
-  
+  const p = getActive(); if(!p) return;
   const template = document.getElementById('pdfTemplate');
   document.getElementById('pdfTitle').innerText = `تقرير مشروع: ${p.name}`;
-  
   let html = `<p><strong>الهدف:</strong> ${p.goal || 'غير محدد'}</p><hr style="margin:20px 0; border:0; border-top:1px solid #ddd;">`;
-  
   Object.entries(p.results || {}).forEach(([key, data]) => {
     if(data.result && data.result.trim()) {
       const agent = AGENTS[key];
       html += `<h3 style="color: #333; margin-top: 20px;">${agent.icon} ${agent.name}</h3>`;
-      html += `<p style="white-space: pre-wrap;">${esc(data.result)}</p>`;
-      html += `<hr style="margin:20px 0; border:0; border-top:1px dashed #ddd;">`;
+      html += `<p style="white-space: pre-wrap;">${esc(data.result)}</p><hr style="margin:20px 0; border:0; border-top:1px dashed #ddd;">`;
     }
   });
-  
   document.getElementById('pdfContent').innerHTML = html;
-  
-  const opt = {
-    margin:       10,
-    filename:     `Report-${p.name.replace(/\s+/g, '-')}.pdf`,
-    image:        { type: 'jpeg', quality: 0.98 },
-    html2canvas:  { scale: 2 },
-    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
-  };
-  
+  const opt = { margin: 10, filename: `Report-${p.name.replace(/\s+/g, '-')}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } };
   html2pdf().set(opt).from(template).save();
   toast('جاري تحميل الـ PDF...');
 };
@@ -511,9 +582,9 @@ window.openProjectModal=function(id){
     <div class="modal-body">
       <div class="field"><label>اسم المشروع *</label><input id="pName" value="${esc(p.name)}"></div>
       <div class="field"><label>المنتج</label><input id="pProduct" value="${esc(p.product)}"></div>
+      <div class="field"><label>الوصف (مهم للطيار الآلي)</label><textarea id="pDesc" rows="2">${esc(p.description)}</textarea></div>
       <div class="field"><label>الجمهور</label><input id="pAudience" value="${esc(p.audience)}"></div>
       <div class="field"><label>الهدف</label><input id="pGoal" value="${esc(p.goal)}"></div>
-      <div class="field"><label>الميزانية</label><input id="pBudget" value="${esc(p.budget)}"></div>
       <div class="field"><label>Stack</label><input id="pStack" value="${esc(p.stack)}"></div>
       <div class="copy-row"><button class="copy-btn" id="saveP">${isEdit?'حفظ':'إنشاء'}</button>${isEdit?'<button class="save-btn" style="color:var(--danger)" id="delP">حذف</button>':''}</div>
     </div></div>`;
@@ -521,7 +592,7 @@ window.openProjectModal=function(id){
   
   document.getElementById('saveP').onclick=async()=>{
     const name=document.getElementById('pName').value.trim(); if(!name){alert('الاسم مطلوب');return}
-    const data={name,product:document.getElementById('pProduct').value.trim(),audience:document.getElementById('pAudience').value.trim(),goal:document.getElementById('pGoal').value.trim(),budget:document.getElementById('pBudget').value.trim(),stack:document.getElementById('pStack').value.trim(), updatedBy: currentUser.email, updatedAt: new Date().toISOString()};
+    const data={name,product:document.getElementById('pProduct').value.trim(),description:document.getElementById('pDesc').value.trim(),audience:document.getElementById('pAudience').value.trim(),goal:document.getElementById('pGoal').value.trim(),stack:document.getElementById('pStack').value.trim(), updatedBy: currentUser.email, updatedAt: new Date().toISOString()};
     document.getElementById('saveP').innerHTML='جاري...';
     if(isEdit) await updateDoc(doc(db, "projects", id), data);
     else { const newProj = { ...data, workspaceId: currentWorkspace, results: {} }; const docRef = await addDoc(collection(db, "projects"), newProj); DB.activeId = docRef.id; }
@@ -534,149 +605,68 @@ window.openProjectModal=function(id){
 window.openAgent=async function(key){
   const p=getActive();if(!p)return; const a=AGENTS[key];if(!a)return;
   const stored=p.results?.[key]; const defPrompt=fillPrompt(a.prompt,p);
-  
-  // تجهيز سجل الشات (لو مش موجود، نعمل واحد بالبرومبت الأساسي)
   let history = stored?.history || [{ role: 'user', text: defPrompt, isSystem: true }];
-  
   const m=document.createElement('div');m.className='modal'; m.onclick=e=>{if(e.target===m)close()};
-  
   m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-head">
-      <div class="modal-title">${a.icon} ${a.name}</div>
-      <button class="close-btn" id="closeA">×</button>
-    </div>
+    <div class="modal-head"><div class="modal-title">${a.icon} ${a.name}</div><button class="close-btn" id="closeA">×</button></div>
     <div class="modal-body">
       <div class="chat-container" id="chatBox"></div>
-      
-      <div class="chat-input-row">
-        <input type="text" id="chatInput" placeholder="اكتب رسالتك أو تعديلك هنا..." style="background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:12px;">
-        <button id="sendBtn">➤</button>
+      <div class="chat-input-row" style="display:flex; gap:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك..." style="flex:1; background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:12px; border-radius:12px;">
+        <button id="sendBtn" style="width:50px; height:50px; border-radius:50%; background:var(--primary); color:white; font-size:20px;">➤</button>
       </div>
-      
-      <div class="copy-row" style="margin-top:10px;">
-        <button class="copy-btn" id="saveA" style="background:var(--o)">💾 حفظ للفريق</button>
-      </div>
+      <div class="copy-row" style="margin-top:10px;"><button class="copy-btn" id="saveA" style="background:var(--o)">💾 حفظ للفريق</button></div>
     </div></div>`;
   document.body.appendChild(m);
   
   const chatBox = document.getElementById('chatBox');
-  
-  function renderChat() {
-    chatBox.innerHTML = history.map(h => 
-      `<div class="chat-msg ${h.role === 'user' ? 'chat-user' : 'chat-ai'}">${esc(h.text)}</div>`
-    ).join('');
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
-  
-  async function saveHistory() {
-    const updatedResults = { ...(p.results||{}), [key]: { history, result: history.filter(h=>h.role==='ai').map(h=>h.text).join('\n\n---\n\n') } };
-    await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email });
-  }
-  
+  function renderChat() { chatBox.innerHTML = history.map(h => `<div class="chat-msg ${h.role === 'user' ? 'chat-user' : 'chat-ai'}">${esc(h.text)}</div>`).join(''); chatBox.scrollTop = chatBox.scrollHeight; }
+  async function saveHistory() { const updatedResults = { ...(p.results||{}), [key]: { history, result: history.filter(h=>h.role==='ai').map(h=>h.text).join('\n\n---\n\n') } }; await updateDoc(doc(db, "projects", p.id), { results: updatedResults, updatedBy: currentUser.email }); }
   async function close() { await saveHistory(); m.remove(); renderContent(); }
-  document.getElementById('closeA').onclick = close;
   
-  document.getElementById('saveA').onclick = async () => {
-    const btn = document.getElementById('saveA'); btn.innerHTML='جاري...';
-    await saveHistory(); btn.innerHTML='💾 حفظ للفريق'; toast('تم الحفظ سحابياً ✓');
-  };
+  document.getElementById('closeA').onclick = close;
+  document.getElementById('saveA').onclick = async () => { const btn = document.getElementById('saveA'); btn.innerHTML='جاري...'; await saveHistory(); btn.innerHTML='💾 حفظ للفريق'; toast('تم الحفظ سحابياً ✓'); };
   
   async function sendMessage() {
-    const input = document.getElementById('chatInput');
-    const text = input.value.trim();
-    if(!text) return;
+    const input = document.getElementById('chatInput'); const text = input.value.trim(); if(!text) return;
     if(!teamSettings.apiKey){ toast('اضغط ⚡ فوق عشان تحط مفتاح الـ AI.', 'error'); return; }
-    
-    input.value = '';
-    history.push({ role: 'user', text });
-    renderChat();
-    
-    // إضافة رسالة تحميل
-    const loadId = 'load-' + Date.now();
-    chatBox.innerHTML += `<div class="chat-msg chat-ai" id="${loadId}"><span class="loading"></span> يفكر...</div>`;
-    chatBox.scrollTop = chatBox.scrollHeight;
-    
+    input.value = ''; history.push({ role: 'user', text }); renderChat();
+    const loadId = 'load-' + Date.now(); chatBox.innerHTML += `<div class="chat-msg chat-ai" id="${loadId}"><span class="loading"></span> يفكر...</div>`; chatBox.scrollTop = chatBox.scrollHeight;
     try {
-      let fullPrompt = text;
-      if(history.length === 2) { // أول رسالة بعد البرومبت الأساسي
-        fullPrompt = `البرومبت الأساسي: ${history[0].text}\n\nالمطلوب: ${text}`;
-      }
-      
+      let fullPrompt = text; if(history.length === 2) fullPrompt = `البرومبت الأساسي: ${history[0].text}\n\nالمطلوب: ${text}`;
       const result = await callAI('أنت مساعد خبير. اتبع التعليمات بدقة.', fullPrompt);
-      document.getElementById(loadId).remove();
-      
-      history.push({ role: 'ai', text: result });
-      renderChat();
-      await saveHistory();
-      
-    } catch(e) {
-      document.getElementById(loadId).remove();
-      toast(e.message, 'error');
-    }
+      document.getElementById(loadId).remove(); history.push({ role: 'ai', text: result }); renderChat(); await saveHistory();
+    } catch(e) { document.getElementById(loadId).remove(); toast(e.message, 'error'); }
   }
-  
   document.getElementById('sendBtn').onclick = sendMessage;
   document.getElementById('chatInput').onkeypress = (e) => { if(e.key === 'Enter') sendMessage(); };
-  
   renderChat();
 };
 
-// ============ SETTINGS ============
+// ============ SETTINGS & MENU ============
 function openAISettings(){
   const m=document.createElement('div');m.className='modal'; m.onclick=e=>{if(e.target===m)m.remove()};
   m.innerHTML=`<div class="modal-box" onclick="event.stopPropagation()">
     <div class="modal-head"><div class="modal-title">⚡ إعدادات الذكاء الاصطناعي</div><button class="close-btn" onclick="this.closest('.modal').remove()">×</button></div>
     <div class="modal-body">
-      <div class="field"><label>المزود (Provider)</label>
-        <select id="aiProv">
-          <option value="gemini" ${teamSettings.provider==='gemini'?'selected':''}>Google Gemini (مجاني)</option>
-          <option value="openai" ${teamSettings.provider==='openai'?'selected':''}>OpenAI (مدفوع)</option>
-          <option value="anthropic" ${teamSettings.provider==='anthropic'?'selected':''}>Anthropic Claude (مدفوع)</option>
-        </select>
-      </div>
-      <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(teamSettings.apiKey)}" placeholder="الصق المفتاح هنا..."></div>
-      <div class="field"><label>Model (اختياري)</label><input id="aiModel" value="${esc(teamSettings.model)}" placeholder="مثال: gemini-2.5-flash"></div>
-      <div class="copy-row">
-        <button class="copy-btn" id="saveAI" style="background:var(--o)">💾 حفظ المفتاح للفريق</button>
-        <button class="save-btn" id="testAI">🧪 اختبار</button>
-      </div>
+      <div class="field"><label>المزود</label><select id="aiProv"><option value="gemini" ${teamSettings.provider==='gemini'?'selected':''}>Google Gemini</option><option value="openai" ${teamSettings.provider==='openai'?'selected':''}>OpenAI</option><option value="anthropic" ${teamSettings.provider==='anthropic'?'selected':''}>Anthropic Claude</option></select></div>
+      <div class="field"><label>API Key</label><input id="aiKey" type="password" value="${esc(teamSettings.apiKey)}"></div>
+      <div class="field"><label>Model</label><input id="aiModel" value="${esc(teamSettings.model)}" placeholder="gemini-2.5-flash"></div>
+      <div class="copy-row"><button class="copy-btn" id="saveAI" style="background:var(--o)">💾 حفظ المفتاح</button><button class="save-btn" id="testAI">🧪 اختبار</button></div>
     </div></div>`;
   document.body.appendChild(m);
-  
-  document.getElementById('saveAI').onclick=async()=>{
-    const btn = document.getElementById('saveAI'); btn.innerHTML='جاري الحفظ...';
-    const newSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() };
-    await setDoc(doc(db, "workspaces", currentWorkspace), { aiSettings: newSettings }, { merge: true });
-    teamSettings = newSettings; btn.innerHTML = '💾 حفظ المفتاح للفريق'; toast('تم الحفظ! كل الـ Agents جاهزين ✓');
-  };
-  
-  document.getElementById('testAI').onclick=async()=>{
-    const btn=document.getElementById('testAI');btn.disabled=true;btn.textContent='⏳';
-    const oldSettings = teamSettings;
-    teamSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() };
-    try{ const r=await callAI('أنت مساعد','قل "اختبار ناجح"'); toast('✓ '+r.slice(0,20)); }
-    catch(e){ toast(e.message,'error'); teamSettings = oldSettings; }
-    finally{ btn.disabled=false;btn.textContent='🧪 اختبار'; }
-  };
+  document.getElementById('saveAI').onclick=async()=>{ const btn = document.getElementById('saveAI'); btn.innerHTML='جاري الحفظ...'; const newSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() }; await setDoc(doc(db, "workspaces", currentWorkspace), { aiSettings: newSettings }, { merge: true }); teamSettings = newSettings; btn.innerHTML = '💾 حفظ المفتاح'; toast('تم الحفظ ✓'); };
+  document.getElementById('testAI').onclick=async()=>{ const btn=document.getElementById('testAI');btn.disabled=true;btn.textContent='⏳'; const oldSettings = teamSettings; teamSettings = { provider: document.getElementById('aiProv').value, apiKey: document.getElementById('aiKey').value.trim(), model: document.getElementById('aiModel').value.trim() }; try{ const r=await callAI('أنت مساعد','قل "اختبار ناجح"'); toast('✓ '+r.slice(0,20)); } catch(e){ toast(e.message,'error'); teamSettings = oldSettings; } finally{ btn.disabled=false;btn.textContent='🧪 اختبار'; } };
 }
 
-// ============ MENU ============
 document.getElementById('menuBtn').onclick=e=>{
   e.stopPropagation();const ex=document.querySelector('.dropdown');if(ex){ex.remove();return}
   const d=document.createElement('div');d.className='dropdown fade-up';
-  d.innerHTML=`
-    <button id="teamBtn">👥 كود الفريق: ${currentWorkspace.slice(0,6)}...</button>
-    <button id="joinBtn">🔗 الانضمام لفريق آخر</button>
-    <button id="logoutBtn" style="color:var(--danger)">🚪 تسجيل خروج</button>`;
+  d.innerHTML=`<button id="teamBtn">👥 كود الفريق: ${currentWorkspace.slice(0,6)}...</button><button id="joinBtn">🔗 الانضمام لفريق آخر</button><button id="logoutBtn" style="color:var(--danger)">🚪 تسجيل خروج</button>`;
   document.body.appendChild(d);
   setTimeout(()=>{document.addEventListener('click',function cl(ev){if(!d.contains(ev.target)){d.remove();document.removeEventListener('click',cl)}})},10);
-  
   document.getElementById('teamBtn').onclick=()=>{navigator.clipboard.writeText(currentWorkspace);toast('تم نسخ كود الفريق!');d.remove()};
-  document.getElementById('joinBtn').onclick=()=>{
-    const code = prompt("الصق كود الفريق هنا للانضمام:");
-    if(code && code.length > 5){ updateDoc(doc(db, "users", currentUser.uid), { workspaceId: code.trim() }).then(() => { location.reload(); }); }
-    d.remove();
-  };
+  document.getElementById('joinBtn').onclick=()=>{const code = prompt("الصق كود الفريق هنا للانضمام:"); if(code && code.length > 5){ updateDoc(doc(db, "users", currentUser.uid), { workspaceId: code.trim() }).then(() => { location.reload(); }); } d.remove();};
   document.getElementById('logoutBtn').onclick=()=>{signOut(auth);d.remove()};
 };
 
@@ -685,7 +675,6 @@ document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.cl
 document.getElementById('projectSelect').addEventListener('change',e=>{DB.activeId=e.target.value; activeTab='dashboard'; renderAll()});
 document.getElementById('newProjectBtn').onclick=()=>openProjectModal();
 document.getElementById('settingsBtn').onclick=()=>{const p=getActive();if(!p){toast('أنشئ مشروع أولاً');return}openProjectModal(p.id)};
-
 </script>
 </body>
 </html>
